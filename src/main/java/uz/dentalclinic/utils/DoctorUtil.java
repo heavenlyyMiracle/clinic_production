@@ -23,7 +23,7 @@ public class DoctorUtil {
                 "📞 Telefon: " + appointment.getPhoneNumber() + "\n" +
                 "🦷 Xizmat: " + appointment.getService() + "\n" +
                 "💬 Izoh: " + appointment.getComment() + "\n" +
-                "📅 Sana: " + appointment.getDate() + "\n" +
+                "📅 Sana: " + appointment.getDate().format(DateTimeFormatter.ofPattern("dd.MM.yyyy")) + "\n" +
                 "📌 Holat: " + appointment.getStatus();
     }
 

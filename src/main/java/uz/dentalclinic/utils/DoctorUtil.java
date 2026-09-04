@@ -8,7 +8,9 @@ import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.InlineKe
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.InlineKeyboardRow;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.KeyboardRow;
 import uz.dentalclinic.entity.Appointment;
+import uz.dentalclinic.enums.AppointmentStatus;
 
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 public class DoctorUtil {
@@ -24,7 +26,11 @@ public class DoctorUtil {
                 "🦷 Xizmat: " + appointment.getService() + "\n" +
                 "💬 Izoh: " + appointment.getComment() + "\n" +
                 "📅 Sana: " + appointment.getDate().format(DateTimeFormatter.ofPattern("dd.MM.yyyy")) + "\n" +
-                "📌 Holat: " + appointment.getStatus();
+                "📌 Holat: " + getAppointmentStatus(appointment.getStatus());
+    }
+
+    private static String getAppointmentStatus(AppointmentStatus status) {
+        return status.equals(AppointmentStatus.KUTILMOQDA) ? "Kutilmoqda" : "Qabul qilingan";
     }
 
     public static SendMessage createAppointmentMessage(

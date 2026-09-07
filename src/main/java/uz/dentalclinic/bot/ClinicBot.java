@@ -28,6 +28,10 @@ public class ClinicBot extends DefaultLongPollingUpdateConsumer {
 
         if (update.hasMessage()) {
 
+            if (update.getMessage().getChatId() == AppConfig.getTelegramOwnerId()) {
+                return;
+            }
+
             Message message = update.getMessage();
 
             SendMessage sendMessage;
